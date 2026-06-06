@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day & Night Fast Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #151515 100%);
+    color: #f5f5f5;
+    min-height: 100vh;
+  }
+
+  /* PROFESSIONAL HEADER - CONTACT INFO REMOVED */
+  header {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1c1c1c 100%);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 3px solid #d4af37;
+    box-shadow: 0 4px 30px rgba(212, 175, 55, 0.2);
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .logo-icon {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, #d4af37, #f4d03f);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #0a0a0a;
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+  }
+
+  /* PROFESSIONAL TITLE STYLE */
+  .logo-text h1 {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+    margin-bottom: 8px;
+  }
+
+  .logo-text p {
+    font-size: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* CLEAN NAVBAR - ROUND LINE REMOVED */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(12, 12, 12, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a {
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    letter-spacing: 0.5px;
+  }
+
+  nav a:hover, nav a.active {
+    background: linear-gradient(90deg, #d4af37, #f4d03f);
+    color: #0a0a0a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+    border: 1px solid #d4af37;
+    font-weight: 700;
+  }
+
+  section {
+    padding: 80px 20px;
+    max-width: 1300px;
+    margin: auto;
+    display: none;
+    animation: fadeIn 0.6s ease;
+    min-height: 70vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.88);
+    z-index: -1;
+  }
+
+  section.active {
+    display: block;
+  }
+
+  #pizza {
+    background-image: url('https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=1920');
+  }
+
+  #burgers {
+    background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1920');
+  }
+
+  #rolls {
+    background-image: url('https://images.unsplash.com/photo-1562967916-eb82221dfb92?q=80&w=1920');
+  }
+
+  #home {
+    background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920');
+  }
+
+  #contact {
+    background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1920');
+  }
+
+  section h2 {
+    text-align: center;
+    font-size: 44px;
+    margin-bottom: 50px;
+    color: #d4af37;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .menu-card {
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #d4af37;
+    transition: 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .menu-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 45px rgba(212, 175, 55, 0.4);
+    border-color: #f4d03f;
+  }
+
+  .menu-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s;
+    background: #1a1a1a;
+  }
+
+  .menu-card:hover .menu-img {
+    transform: scale(1.1);
+  }
+
+  .menu-content {
+    padding: 24px;
+  }
+
+  .menu-content h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #f5f5f5;
+    min-height: 50px;
+    font-weight: 600;
+  }
+
+  .menu-content .price {
+    font-size: 28px;
+    font-weight: 800;
+    color: #d4af37;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+  }
+
+  .order-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #25D366, #20c997);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .order-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+  }
+
+  .info-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(18, 18, 18, 0.95);
+    padding: 50px;
+    border-radius: 25px;
+    border: 3px solid #d4af37;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+  }
+
+  .info-box h3 {
+    color: #d4af37;
+    font-size: 34px;
+    margin-bottom: 25px;
+    font-weight: 800;
+    text-shadow: 0 3px 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .info-box p {
+    color: #ddd;
+    font-size: 18px;
+    margin: 12px 0;
+    line-height: 1.8;
+  }
+
+  footer {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    padding: 60px 20px 20px;
+    border-top: 3px solid #d4af37;
+    margin-top: 80px;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+
+  .footer-box h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .footer-box p, .footer-box a {
+    color: #bbb;
+    margin: 8px 0;
+    font-size: 15px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .footer-box a:hover {
+    color: #d4af37;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #2a2a2a;
+    color: #777;
+    font-size: 14px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media(max-width: 768px) {
+    .logo-text h1 { font-size: 36px; letter-spacing: 2px; }
+    nav { gap: 10px; padding: 15px; }
+    nav a { font-size: 13px; padding: 10px 16px; }
+    section h2 { font-size: 34px; }
+    section { padding: 50px 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-section">
+    <div class="logo-icon">D&N</div>
+    <div class="logo-text">
+      <h1>Day & Night</h1>
+      <p>Fast Food • Pulao • Biryani</p>
+    </div>
+  </div>
+</header>
+
+<!-- HOME DELIVERY SECTION REMOVED -->
+
+<nav>
+  <a onclick="showSection('home')" class="active">Home</a>
+  <a onclick="showSection('pizza')">🍕 Pizza</a>
+  <a onclick="showSection('burgers')">🍔 Burgers</a>
+  <a onclick="showSection('rolls')">🌯 Rolls</a>
+  <a onclick="showSection('contact')">📞 Contact</a>
+</nav>
+
+<section id="home" class="active">
+  <h2>Welcome to Day & Night</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>24/7 Fast Food Service</h3>
+        <div class="price">Open Now</div>
+        <button class="order-btn" onclick="orderWhatsApp('I want to order food')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1628840042767-5251b889cadd?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Fresh Pizza Daily</h3>
+        <div class="price">From Rs 500</div>
+        <button class="order-btn" onclick="showSection('pizza')">View Menu</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Juicy Burgers</h3>
+        <div class="price">From Rs 300</div>
+        <button class="order-btn" onclick="showSection('burgers')">View Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pizza">
+  <h2>Pizza Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1628840042767-5251b889cadd?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Veggie Lover</h3>
+        <div class="price">S 500 | M 850 | L 1300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Veggie Lover Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1601050690597-324636b51cd4?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chicken Tikka</h3>
+        <div class="price">S 500 | M 850 | L 1300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Tikka Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chicken Fajita</h3>
+        <div class="price">S 500 | M 850 | L 1300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Fajita Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1593560708920-87b5147f8d39?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chicken Donut Pizza</h3>
+        <div class="price">S 500 | M 850 | L 1300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Donut Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Special Pizza</h3>
+        <div class="price">S 600 | M 950 | L 1500</div>
+        <button class="order-btn" onclick="orderWhatsApp('Special Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Day & Night Special</h3>
+        <div class="price">S 600 | M 950 | L 1500</div>
+        <button class="order-btn" onclick="orderWhatsApp('Day Night Special Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1565299585326-38d6b0865b47?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Crown Crust Pizza</h3>
+        <div class="price">M 1300 | L 1800</div>
+        <button class="order-btn" onclick="orderWhatsApp('Crown Crust Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Kabab Crust Pizza</h3>
+        <div class="price">M 1300 | L 1800</div>
+        <button class="order-btn" onclick="orderWhatsApp('Kabab Crust Pizza')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="burgers">
+  <h2>Burgers Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Zinger Burger</h3>
+        <div class="price">400</div>
+        <button class="order-btn" onclick="orderWhatsApp('Zinger Burger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1593246049226-ded77bf90326?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Zinger Cheese</h3>
+        <div class="price">500</div>
+        <button class="order-btn" onclick="orderWhatsApp('Zinger Cheese Burger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1586190848861-f9619a3735f8?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Zinger Double Decker</h3>
+        <div class="price">650</div>
+        <button class="order-btn" onclick="orderWhatsApp('Zinger Double Decker')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chicken Burger</h3>
+        <div class="price">330</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Burger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chapli Kabab Burger</h3>
+        <div class="price">350</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chapli Kabab Burger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1528605248644-14dd040a094e?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Vegi Burger</h3>
+        <div class="price">300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Vegi Burger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1598002778921-c3e786b56e6b?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Jumbo Zinger</h3>
+        <div class="price">650</div>
+        <button class="order-btn" onclick="orderWhatsApp('Jumbo Zinger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Mayo Garlic Burger</h3>
+        <div class="price">480</div>
+        <button class="order-btn" onclick="orderWhatsApp('Mayo Garlic Burger')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rolls">
+  <h2>Rolls Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chicken Chaatni Roll</h3>
+        <div class="price">330</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Chaatni Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1599487488170-d11ec9a90a96?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Zinger Roll</h3>
+        <div class="price">400</div>
+        <button class="order-btn" onclick="orderWhatsApp('Zinger Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Special Karachi Roll</h3>
+        <div class="price">400</div>
+        <button class="order-btn" onclick="orderWhatsApp('Special Karachi Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1623341214825-9fdb3f1e8f37?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Special Chapatha Roll</h3>
+        <div class="price">450</div>
+        <button class="order-btn" onclick="orderWhatsApp('Special Chapatha Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Pizza Paratha</h3>
+        <div class="price">550</div>
+        <button class="order-btn" onclick="orderWhatsApp('Pizza Paratha')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Malai Botti Roll</h3>
+        <div class="price">450</div>
+        <button class="order-btn" onclick="orderWhatsApp('Malai Botti Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1599481697884-35a7a584465f?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Chicken Cheese Roll</h3>
+        <div class="price">450</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Cheese Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Mayo Roll</h3>
+        <div class="price">400</div>
+        <button class="order-btn" onclick="orderWhatsApp('Mayo Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
+      <div class="menu-content">
+        <h3>Kabab Spring Roll</h3>
+        <div class="price">400</div>
+        <button class="order-btn" onclick="orderWhatsApp('Kabab Spring Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600" class="menu-img">
+      <div class="menu-content">
+        <h3>Veggie Roll</h3>
+        <div class="price">300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Veggie Roll')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="info-box">
+    <h3>Day & Night Fast Food</h3>
+    <p>📞 0328-3459515</p>
+    <p>📞 0305-7063102</p>
+    <p>📞 0319-2687775</p>
+    <p>🚚 Home Delivery Available</p>
+    <button class="order-btn" style="margin-top: 25px;" onclick="orderWhatsApp('Assalamualaikum! I want to order')">Order on WhatsApp Now</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-box">
+      <h3>Day & Night</h3>
+      <p>Serving fresh fast food 24/7. Quality taste, quick delivery.</p>
+    </div>
+    <div class="footer-box">
+      <h3>Menu</h3>
+      <a href="#" onclick="showSection('pizza')">🍕 Pizza</a>
+      <a href="#" onclick="showSection('burgers')">🍔 Burgers</a>
+      <a href="#" onclick="showSection('rolls')">🌯 Rolls</a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>0328-3459515</p>
+      <p>Home Delivery</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Day & Night Fast Food. All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('section').forEach(sec => {
+    sec.classList.remove('active');
+  });
+  
+  document.getElementById(id).classList.add('active');
+  
+  document.querySelectorAll('nav a').forEach(link => {
+    link.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function orderWhatsApp(item) {
+  let phone = "923283459515";
+  let message = `Assalamualaikum! Mujhe yeh order karna hai:%0A${item}`;
+  let url = `https://wa.me/${phone}?text=${message}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
